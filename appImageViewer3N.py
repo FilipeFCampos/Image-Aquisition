@@ -273,7 +273,18 @@ class MainWindow(inheritedMainWindow):
 			                          ueye.IS_EXPOSURE_CMD_GET_EXPOSURE_RANGE_MAX, d, 8)
 			if retVal == ueye.IS_SUCCESS:
 				print(f"  maximum exposure time                  {float(d):8.3f} ms")
-			# 
+			#
+			retVal = ueye.is_GetImageInfo(self.cam.handle())
+			if retVal == ueye.IS_SUCCESS:
+				print(f"  image info: width = {retVal.width}, height = {retVal.height}, bits per pixel = {retVal.bits}")
+			retVal = ueye.is_ColorTemperature(self.cam.handle(), ueye.IS_COLTEMP_CMD_GET_COLOR_TEMPERATURE, ui1, 4)
+			if retVal == ueye.IS_SUCCESS:
+				print(f"  color temperature is                   {ui1} K")
+			retVal = ueye.is_GetSensorInfo(self.cam.handle())
+			if retVal == ueye.IS_SUCCESS:
+				print(f"  sensor info: name = {retVal.strSensorName.decode('utf-8')}, serial number = {retVal.strSerialNumber.decode('utf-8')}")
+			retVal = ueye.is_GetSensorInfo(self.cam.handle())
+   			#
 			print(f"  sys.getsizeof(d) returns   {sys.getsizeof(d)}  (??)")
 			print(f"  sys.getsizeof(ui1) returns {sys.getsizeof(ui1)}  (??)")
 			retVal = ueye.is_Focus(self.cam.handle(), ueye.FDT_CMD_GET_CAPABILITIES, ui1, 4)
